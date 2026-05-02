@@ -1,0 +1,28 @@
+<!-- <h3>Employee Details!</h3>
+
+<div>
+  <p><b>First Name:</b> {{ employee.firstName }}</p>
+  <p><b>Last Name:</b> {{ employee.lastName }}</p>
+  <p><b>Email Id:</b> {{ employee.emailId }}</p>
+  <p><b>Salary:</b> {{ employee.salary }}</p>
+</div> -->
+<div class="container mt-4">
+  <h2>Employee Details</h2>
+  <hr/>
+
+  <div *ngIf="employee$ | async as emp;">
+    <div>
+      <div>
+        <label><b>First Name: </b></label> {{ emp.firstName }}
+      </div>
+      <div>
+        <label><b>Last Name: </b></label> {{ emp.lastName }}
+      </div>
+      <div>
+        <label><b>Email Id: </b></label> {{ emp.emailId }}
+      </div>
+      <div>
+        <label><b>Salary: </b></label> {{ emp.salary }}
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,63 @@
+<!-- <h2>Employee List</h2>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Email Id</th>
+      <th>Salary</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let emp of employees">
+      <td>{{ emp.id }}</td>
+      <td>{{ emp.firstName }}</td>
+      <td>{{ emp.lastName }}</td>
+      <td>{{ emp.emailId }}</td>
+      <td>{{ emp.salary }}</td>
+      <td>
+        <button (click)="updateEmployee(emp.id)" class="btn btn-info">Edit</button>
+        <button (click)="deleteEmployee(emp.id)" class="btn btn-danger" style="margin-left: 10px;" >Delete</button>
+        <button (click)="viewEmployee(emp.id)" class="btn btn-success" style="margin-left: 10px;" >View</button>
+      </td>
+      
+    </tr>
+  </tbody>
+</table> -->
+<h2>Employee List</h2>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Email Id</th>
+      <th>Salary</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let emp of (employees$ | async)">
+      <td>{{ emp.id }}</td>
+      <td>{{ emp.firstName }}</td>
+      <td>{{ emp.lastName }}</td>
+      <td>{{ emp.emailId }}</td>
+      <td>{{ emp.salary }}</td>
+      <td>
+        <button (click)="updateEmployee(emp.id)" class="btn btn-info">Edit</button>
+        <button (click)="deleteEmployee(emp.id)" class="btn btn-danger" style="margin-left: 10px;">Delete</button>
+        <button (click)="viewEmployee(emp.id)" class="btn btn-success" style="margin-left: 10px;">View</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="(employees$ | async)?.length === 0" class="alert alert-warning">
+  No employees found or loading...
+</div>

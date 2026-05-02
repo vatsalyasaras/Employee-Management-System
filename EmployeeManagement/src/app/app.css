@@ -1,0 +1,31 @@
+/* 1. Make the host a flex container to push footer down */
+:host {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    flex: 1;
+    padding: 20px 15px;
+}
+
+.navbar {
+    padding: 0.8rem 1rem;
+}
+
+.nav-link {
+    color: white;
+    font-weight: 500;
+}
+
+.footer {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 0; 
+    text-align: center;
+    width: 100%;
+    margin-top: auto; 
+    font-size: 0.9rem;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
